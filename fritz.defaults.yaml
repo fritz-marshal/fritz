@@ -87,6 +87,10 @@ skyportal:
       # scheduler process, so this tracks spare cores, not queue depth.
       max_concurrent: 3
 
+    homepage_widgets:
+      PaperCorner:
+        show: true
+
   database:
     host: db
     password: password
