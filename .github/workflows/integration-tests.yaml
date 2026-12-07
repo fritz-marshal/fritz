@@ -80,6 +80,7 @@ jobs:
       - name: Start building the fritz image
         run: |
           cp fritz.defaults.yaml fritz.yaml
+          yq -i '.skyportal.boom += {"protocol": "http", "host": "boom-api-1", "port": 4000, "username": "admin", "password": "adminsecret"}' fritz.yaml
           nohup bash -c './fritz build --output=type=docker,compression=zstd,oci-mediatypes=true > fritz-build.log 2>&1; echo $? > fritz-build.status' > /dev/null 2>&1 &
 
       # The SFD dust maps are now vendored in the skyportal-data submodule and
@@ -98,7 +99,7 @@ jobs:
 
       # ── Boom stack ─────────────────────────────────────────────────────
       # With `-p boom` and service name `api`, container becomes
-      # `boom-api-1`, which is what fritz.defaults.yaml's boom.host expects.
+      # `boom-api-1`.
       # --profile prod selects the prebuilt-image variant rather than the
       # cargo-watch dev container (faster, no rebuild on file changes).
       #
