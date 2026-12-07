@@ -370,11 +370,6 @@ skyportal:
         description: Preview/Testing
 
   boom:
-    protocol: http
-    host: boom-api-1
-    port: 4000
-    username: admin
-    password: adminsecret
     filter_modules:
       # boom-mongo is provisioned with MONGO_INITDB_ROOT_USERNAME/PASSWORD
       # so the URI must authenticate. Production deployments should
