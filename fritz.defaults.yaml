@@ -163,8 +163,6 @@ skyportal:
           label: Sign in with GitHub
 
   services:
-    disabled:
-      - dask
     external:
       # The BOOM alert ingestion is now handled natively by SkyPortal's generic
       # broker_ingest service (driven by the BOOM Broker record's kafka altdata),
