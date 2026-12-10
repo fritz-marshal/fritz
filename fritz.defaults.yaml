@@ -47,11 +47,6 @@ skyportal:
         ZTF: ztf
 
     assistant:
-      # Building a filter takes more lookups than a question about one source:
-      # reading the alert schema alone ran to seven calls, which left none for
-      # the preview the answer is supposed to be measured against.
-      max_tool_calls: 40
-      answer_timeout: 900
       # Triage each analysis as it completes, against the shared queries
       # saved on the Assistant Queries page. The model and its credentials
       # come from the deployed config.
@@ -70,9 +65,6 @@ skyportal:
     # Bounded so the pool cannot exhaust the database connections.
     thread_pool_size: 8
 
-    tns:
-      look_back_days: 7
-
     hermes:
       topic: hermes.test # Kafka topic used to publish outgoing SkyPortal alerts to Hermes
 
@@ -82,10 +74,6 @@ skyportal:
       # took 46 minutes, nearly all of it waiting. Each worker costs a
       # scheduler process, so this tracks spare cores, not queue depth.
       max_concurrent: 3
-
-    homepage_widgets:
-      PaperCorner:
-        show: true
 
   database:
     host: db
