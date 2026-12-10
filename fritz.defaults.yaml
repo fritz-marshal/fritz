@@ -65,9 +65,6 @@ skyportal:
     # Bounded so the pool cannot exhaust the database connections.
     thread_pool_size: 8
 
-    hermes:
-      topic: hermes.test # Kafka topic used to publish outgoing SkyPortal alerts to Hermes
-
     observation_plan:
       # Plan groups scheduled at once. At 1 a slow scheduler holds up every
       # request behind it: twelve plans submitted together during GRB 260910B
@@ -87,8 +84,6 @@ skyportal:
       # IPv4 explicitly: pgbouncer listens on 127.0.0.1, and localhost can
       # resolve to ::1 (IPv6), where it isn't listening.
       host: 127.0.0.1
-      # Sized for production concurrency; Cloud SQL max_connections is 600.
-      default_pool_size: 100
 
   server:
     host: <host>
@@ -267,52 +262,15 @@ skyportal:
     # given explicitly on the upload are always honored as-is.
     share_data_with_public_group_by_default: true
 
-  external_logging:
-    sentry:
-      # Set traces_sample_rate to 1.0 to capture 100%
-      # of transactions for performance monitoring.
-      # Sentry recommends adjusting this value in production.
-      traces_sample_rate: 1.0
-
-  cron: []
-  # - interval: 1440
-  #   script: jobs/delete_unsaved_candidates.py
-  #   limit: ["01:00", "02:00"]
-
   analysis_services:
     openai_analysis_service:
       summary:
         temperature: 0.2
-        model: gpt-3.5-turbo
-        prompt: Using markdown (with appropriate URL links), in one human-readable paragraph please summarize the following comments about this astronomical source. If classification and/or redshift are given, then note those in the summary. This summary will be primarily read by professional astronomers to help them with their work.
       embeddings_store:
         summary:
           location: pgvector
           model: qwen3-embedding
           base_url: https://ellm.nrp-nautilus.io/v1
-
-  gcn:
-    notice_types:
-      voevent:
-        - gcn.classic.voevent.FERMI_GBM_FLT_POS
-        - gcn.classic.voevent.FERMI_GBM_GND_POS
-        - gcn.classic.voevent.FERMI_GBM_FIN_POS
-        - gcn.classic.voevent.FERMI_GBM_SUBTHRESH
-        - gcn.classic.voevent.SWIFT_BAT_GRB_POS_ACK
-        - gcn.classic.voevent.SWIFT_XRT_POSITION
-        # - gcn.classic.voevent.AMON_ICECUBE_COINC
-        # - gcn.classic.voevent.AMON_ICECUBE_HESE
-        - gcn.classic.voevent.SNEWS
-        - gcn.classic.voevent.ICECUBE_ASTROTRACK_GOLD
-        - gcn.classic.voevent.ICECUBE_ASTROTRACK_BRONZE
-        - gcn.classic.voevent.MAXI_UNKNOWN
-        - gcn.notices.svom.voevent.grm
-        - gcn.notices.svom.voevent.eclairs
-      json:
-        - igwn.gwalert
-        - einstein_probe.wxt.alert
-        - swift.bat.guano
-        - icecube.lvk_nu_track_search
 
   smtp:
     host:
